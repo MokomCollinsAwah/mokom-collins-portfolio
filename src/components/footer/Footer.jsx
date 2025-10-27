@@ -26,21 +26,26 @@ const Footer = () => {
             <a href="https://github.com/MokomCollinsAwah" className="footer__social-icon" target='_blank' rel='noreferrer'>
             <i className="uil uil-github"></i>
         </a>
-        <a href="www.linkedin.com/in/mokomcollinsawah" className="footer__social-icon" target='_blank' rel='noreferrer'>
+        <a href="https://www.linkedin.com/in/mokomcollinsawah" className="footer__social-icon" target='_blank' rel='noreferrer'>
             <i className="uil uil-linkedin"></i>
         </a>
-        <a href="www.instagram.com/awahcollinsm" className="footer__social-icon" target='_blank' rel='noreferrer'>
+        <a href="https://www.instagram.com/mokomcollinsawah" className="footer__social-icon" target='_blank' rel='noreferrer'>
             <i className="uil uil-instagram"></i>
         </a>
-        <a href="www.facebook.com/awahprincecollins" className="footer__social-icon" target='_blank' rel='noreferrer'>
+        <a href="https://www.facebook.com/mokomcollinsawah" className="footer__social-icon" target='_blank' rel='noreferrer'>
             <i className="uil uil-facebook"></i>
         </a>
-        <a href="www.twitter.com/awahcollinsm" className="footer__social-icon" target='_blank' rel='noreferrer'>
+        <a href="https://twitter.com/mokomcollins" className="footer__social-icon" target='_blank' rel='noreferrer'>
             <i className="uil uil-twitter"></i>
         </a>
-            </div>s
+            </div>
 
-        <span className="footer__copy">&#169; Mokom Collins. All rights reserved</span>
+        <span className="footer__copy">
+            &#169; {new Date().getFullYear()} Mokom Collins Awah. All rights reserved.
+        </span>
+        <span className="footer__brand">
+            Founder of <a href="https://academiease.com/" target="_blank" rel="noopener noreferrer">AcademiEase</a> (also known as Academic Ease)
+        </span>
         </div>
     </footer>
   )

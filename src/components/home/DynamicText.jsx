@@ -1,7 +1,15 @@
 import React, { useState, useEffect } from 'react';// Import a CSS file for styling
 
 const DynamicText = () => {
-  const words = ['FrontEnd Developer', 'Web Developer', 'Software Engineer', 'Graphics Designer','YouTuber','Software Engineering Lecturer'];
+  const words = [
+    'Full Stack Developer', 
+    'Software Engineer', 
+    'University Lecturer',
+    'Vice Principal',
+    'EdTech Founder',
+    'Research Expert',
+    'Student Mentor'
+  ];
   const [wordIndex, setWordIndex] = useState(0);
 
   useEffect(() => {

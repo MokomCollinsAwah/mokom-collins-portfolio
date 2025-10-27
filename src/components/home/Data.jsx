@@ -58,7 +58,9 @@ export const Data = () => {
     </h1>
     <h3 className="home__subtitle"><DynamicText/>
     </h3>
-    <p className="home__description">Experienced software engineer with a strong background in designing and building full-stack applications.</p>
+    <p className="home__description">
+        Software developer, research expert, data analyst, lecturer, and Vice Principal dedicated to transforming education through technology. Analyzed 200+ university projects across Cameroon. Founder of AcademiEase—a school management system empowering institutions with efficient, data-driven operations.
+    </p>
     <a href="#contact" className="btn btn__primary">Say Hello
         <svg
                     class="button__icon"

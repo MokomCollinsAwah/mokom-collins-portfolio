@@ -1,11 +1,27 @@
+import React, { lazy, Suspense } from 'react';
 import './App.css';
-import About from './components/about/About';
-import Contact from './components/contact/Contact';
-import Footer from './components/footer/Footer';
 import Header from './components/header/Header';
 import Home from './components/home/Home';
-import Portfolio from './components/portfolio/Portfolio';
-import Skills from './components/skills/Skills';
+
+// Lazy load components below the fold
+const About = lazy(() => import('./components/about/About'));
+const Skills = lazy(() => import('./components/skills/Skills'));
+const Portfolio = lazy(() => import('./components/portfolio/Portfolio'));
+const Contact = lazy(() => import('./components/contact/Contact'));
+const Footer = lazy(() => import('./components/footer/Footer'));
+
+// Simple loading component
+const LoadingSpinner = () => (
+  <div style={{ 
+    display: 'flex', 
+    justifyContent: 'center', 
+    alignItems: 'center', 
+    minHeight: '200px',
+    color: 'var(--color-bg-variant)'
+  }}>
+    <div className="loading-spinner">Loading...</div>
+  </div>
+);
 
 const App = () => {
   return (
@@ -13,11 +29,13 @@ const App = () => {
     <Header/>
     <main className='main'>
       <Home/>
-       <About/>
-      <Skills/>
-     <Portfolio/>
-       <Contact/>
-     <Footer/>
+      <Suspense fallback={<LoadingSpinner />}>
+        <About/>
+        <Skills/>
+        <Portfolio/>
+        <Contact/>
+        <Footer/>
+      </Suspense>
     </main>
     </>
   )

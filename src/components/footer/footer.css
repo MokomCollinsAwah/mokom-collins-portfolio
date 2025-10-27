@@ -63,6 +63,26 @@
     font-size: var(--smaller-font-size);
 }
 
+.footer__brand {
+    display: block;
+    margin-top: 0.5rem;
+    color: var(--text-color);
+    text-align: center;
+    font-size: var(--small-font-size);
+    font-style: italic;
+}
+
+.footer__brand-link {
+    color: var(--color-bg-variant);
+    font-weight: var(--font-semi-bold);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer__brand-link:hover {
+    text-decoration: underline;
+}
+
 /* BREAKPOINTS */
 /* for large devices */
 @media screen and (max-width: 992px){

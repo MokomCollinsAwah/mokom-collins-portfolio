@@ -56,8 +56,93 @@
 
 .about__description {
     padding: 0;
-    margin-bottom: var(--mb-2-5);
+    margin-bottom: var(--mb-1-5);
     color: var(--text-color);
+    line-height: 1.8;
+    text-align: justify;
+}
+
+.about__description strong {
+    color: var(--color-bg-variant);
+    font-weight: var(--font-semi-bold);
+}
+
+.about__values {
+    padding: 0.75rem 1.25rem;
+    margin-bottom: var(--mb-1-5);
+    color: var(--text-color);
+    background-color: var(--color-box);
+    border-left: 4px solid var(--color-bg-variant);
+    border-radius: 0.5rem;
+    font-style: italic;
+}
+
+.about__values strong {
+    color: var(--color-bg-variant);
+}
+
+.about__cta {
+    padding: 0;
+    margin-bottom: var(--mb-2);
+    color: var(--text-color);
+    font-weight: var(--font-medium);
+}
+
+.about__founder-story {
+    margin-bottom: var(--mb-2-5);
+}
+
+.about__section-title {
+    font-size: var(--h3-font-size);
+    color: var(--color-bg-variant);
+    margin-bottom: var(--mb-1);
+    font-weight: var(--font-semi-bold);
+}
+
+.about__values-section {
+    margin-bottom: var(--mb-2-5);
+}
+
+.about__values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: var(--mb-1);
+}
+
+.about__value-item {
+    padding: 1rem;
+    background-color: var(--color-box);
+    border-left: 3px solid var(--color-bg-variant);
+    border-radius: 0.5rem;
+    font-size: var(--small-font-size);
+    color: var(--text-color);
+    transition: var(--transition);
+}
+
+.about__value-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.about__value-item strong {
+    display: block;
+    color: var(--color-bg-variant);
+    font-size: var(--normal-font-size);
+    margin-bottom: 0.25rem;
+}
+
+.about__cta-section {
+    padding: 1.5rem;
+    background: linear-gradient(135deg, var(--color-box) 0%, var(--color-bg) 100%);
+    border-radius: 1rem;
+    border: 2px solid var(--color-bg-variant);
+    margin-bottom: var(--mb-2);
+}
+
+.about__cta-section .about__cta {
+    margin-bottom: 0;
+    text-align: center;
 }
 
 /* BREAKPOINTS */

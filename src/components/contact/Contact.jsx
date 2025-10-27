@@ -1,17 +1,33 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
 import './contact.css'
 
 const Contact = () => {
-
     const form = useRef();
+    const [isLoading, setIsLoading] = useState(false);
+    const [message, setMessage] = useState({ text: '', type: '' });
 
-  const sendEmail = (e) => {
-    e.preventDefault();
+    const sendEmail = (e) => {
+        e.preventDefault();
+        setIsLoading(true);
+        setMessage({ text: '', type: '' });
 
-    emailjs.sendForm('service_2uncvmv', 'template_s1bujvb', form.current, 'hPEflVf55MblnFpaa')
-      e.target.reset();
-  };
+        emailjs.sendForm(
+            process.env.REACT_APP_EMAILJS_SERVICE_ID,
+            process.env.REACT_APP_EMAILJS_TEMPLATE_ID,
+            form.current,
+            process.env.REACT_APP_EMAILJS_PUBLIC_KEY
+        )
+        .then((result) => {
+            setMessage({ text: 'Message sent successfully! I\'ll get back to you soon.', type: 'success' });
+            e.target.reset();
+            setIsLoading(false);
+        })
+        .catch((error) => {
+            setMessage({ text: 'Failed to send message. Please try again or contact me directly.', type: 'error' });
+            setIsLoading(false);
+        });
+    };
 
   return (
     <section className="contact section" id='contact'>
@@ -39,7 +55,7 @@ const Contact = () => {
                         <i className="bx bxl-messenger contact__card-icon"></i>
                         <h3 className="contact__card-title">Messenger</h3>
                         <span className="contact__card-data">Mokom Collins Awah</span>
-                        <a href="https://m.me/awahCollinsM" className="contact__button-icon">Call Me <i className="bx bx-right-arrow-alt contact__button-icon"></i></a>
+                        <a href="https://m.me/mokomcollinsawah" className="contact__button-icon">Call Me <i className="bx bx-right-arrow-alt contact__button-icon"></i></a>
                     </div>  
                     
                 </div>
@@ -48,20 +64,48 @@ const Contact = () => {
                 <h3 className="contact__title">Write to me projects</h3>
 
                 <form ref={form} onSubmit={sendEmail} className="contact__form">
+                    {message.text && (
+                        <div className={`contact__message ${message.type === 'success' ? 'contact__message--success' : 'contact__message--error'}`}>
+                            {message.text}
+                        </div>
+                    )}
                     <div className="contact__form-div">
                         <label className="contact__form-tag">Name</label>
-                        <input type="text" name='name' className='contact__form-input' placeholder='Insert your Name' />
+                        <input 
+                            type="text" 
+                            name='name' 
+                            className='contact__form-input' 
+                            placeholder='Insert your Name' 
+                            required 
+                            disabled={isLoading}
+                        />
                     </div>
                     <div className="contact__form-div">
                         <label className="contact__form-tag">Mail</label>
-                        <input type="email" name='email' className='contact__form-input' placeholder='Insert your Email' />
+                        <input 
+                            type="email" 
+                            name='email' 
+                            className='contact__form-input' 
+                            placeholder='Insert your Email' 
+                            required 
+                            disabled={isLoading}
+                        />
                     </div>
                     <div className="contact__form-div contact__form-area">
                         <label className="contact__form-tag">Project</label>
-                        <textarea type="text" name='project' cols='30' row="10"  className='contact__form-input contact__form-area' placeholder='Write your project'></textarea>
+                        <textarea 
+                            name='project' 
+                            cols='30' 
+                            rows="10"  
+                            className='contact__form-input contact__form-area' 
+                            placeholder='Write your project'
+                            required
+                            disabled={isLoading}
+                        ></textarea>
                     </div>
 
-                    <button className="btn btn__primary">Send Message
+                    <button type="submit" className="btn btn__primary" disabled={isLoading}>
+                        {isLoading ? 'Sending...' : 'Send Message'}
                         <svg
                                     class="button__icon"
                                     xmlns="http://www.w3.org/2000/svg"
